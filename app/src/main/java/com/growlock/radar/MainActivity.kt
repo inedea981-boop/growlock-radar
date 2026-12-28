@@ -137,6 +137,13 @@ fun GrowLockRadarApp(db: GrowLockDatabase, visionEngine: LockVisionAndOcrEngine)
                     label = { Text("Database") },
                     colors = NavigationBarItemDefaults.colors(selectedIconColor = Emerald, selectedTextColor = Emerald, indicatorColor = BgDark)
                 )
+                NavigationBarItem(
+                    selected = selectedTab == 3,
+                    onClick = { selectedTab = 3 },
+                    icon = { Icon(Icons.Default.Eco, contentDescription = "Profit") },
+                    label = { Text("Profit") },
+                    colors = NavigationBarItemDefaults.colors(selectedIconColor = Cyan, selectedTextColor = Cyan, indicatorColor = BgDark)
+                )
             }
         }
     ) { padding ->
@@ -160,7 +167,9 @@ fun GrowLockRadarApp(db: GrowLockDatabase, visionEngine: LockVisionAndOcrEngine)
                     locks = allLocks,
                     onSelectLock = { selectedDetail = it }
                 )
-            }
+                3 -> MassingProfitScreen()
+            
+           }
         }
     }
 
